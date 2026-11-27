@@ -50,7 +50,7 @@ export default function AniversarioLetter() {
 
   return (
     <div className="relative mx-auto flex w-full max-w-2xl flex-col items-center px-4">
-      <MusicPlayer audioSrc="/music/winner.mp3" autoPlay={true} />
+      <MusicPlayer audioSrc="/music/background5.mp3" autoPlay={true} />
 
       <motion.p
         initial={{ opacity: 0, y: -12 }}
