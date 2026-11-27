@@ -56,7 +56,7 @@ export default function MusicPlayer({
       <audio ref={audioRef} src={audioSrc} loop={loop} preload="auto" />
 
       <div
-        className="fixed right-5 top-9 z-50 flex items-center gap-2"
+        className="fixed right-[4.5rem] top-9 z-50 flex items-center gap-2"
         onMouseEnter={() => setShowVolumeSlider(true)}
         onMouseLeave={() => setShowVolumeSlider(false)}
       >

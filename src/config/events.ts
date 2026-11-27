@@ -1,5 +1,5 @@
 export type PlayableGameId =
-  "mesario" | "mesario2" | "cumpleanos" | "sanvalentin";
+  "mesario" | "mesario2" | "cumpleanos" | "sanvalentin" | "aniversario";
 export type GameId = PlayableGameId | "ochomeses";
 
 export interface EventConfig {
@@ -16,6 +16,15 @@ export interface EventConfig {
 }
 
 export const games: EventConfig[] = [
+  {
+    id: "aniversario",
+    date: "27/11/2026",
+    title: "Nuestro Primer Año",
+    subtitle: "El aire, el sol, el sauce y el río",
+    emoji: "🌙",
+    color: "from-indigo-500 to-amber-300",
+    badge: "Juego",
+  },
   {
     id: "mesario",
     date: "27/12/2025",

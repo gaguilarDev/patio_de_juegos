@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import AniversarioGame from "@/components/AniversarioGame";
 import BirthdayGame from "@/components/BirthdayGame";
 import Mesario2Game from "@/components/Mesario2Game";
 import MesarioGame from "@/components/MesarioGame";
@@ -14,6 +15,7 @@ const screens = {
   mesario2: Mesario2Game,
   cumpleanos: BirthdayGame,
   sanvalentin: ValentineGame,
+  aniversario: AniversarioGame,
 } as const;
 
 export default function GameScreen({ id }: { id: PlayableGameId }) {

@@ -31,7 +31,7 @@ export default function SnowFall() {
   }, []);
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-50 overflow-hidden">
+    <div className="pointer-events-none fixed inset-0 z-20 overflow-hidden">
       {snowflakes.map((flake) => (
         <div
           key={flake.id}

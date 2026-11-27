@@ -20,7 +20,7 @@ const sections = [
     id: "juegos",
     kicker: "Para jugar",
     title: "Juegos",
-    detail: "Memoria, palabras y sudoku",
+    detail: "Memoria, palabras, sudoku y el primer año",
     layout: "grid" as const,
     match: (badge: string) => badge === "Juego",
   },
