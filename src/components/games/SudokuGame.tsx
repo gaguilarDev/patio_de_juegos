@@ -234,7 +234,7 @@ export default function SudokuGame({ onComplete }: SudokuGameProps) {
 
       <div className="ofrenda-card relative flex flex-col items-center justify-center gap-6 p-4 sm:gap-12 sm:p-8 lg:flex-row lg:p-16">
         {/* Sudoku Grid Container */}
-        <div className="bg-white p-1 rounded-sm shadow-2xl select-none mx-auto overflow-hidden">
+        <div className="mx-auto shrink-0 select-none overflow-hidden rounded-sm bg-white p-1 shadow-2xl [--celda:max(min(9vw,36px),min(8vw,56px))] lg:[--celda:min(56px,calc((100vw-664px)/9))]">
           <table className="border-collapse border-[3px] border-gray-900 table-fixed">
             <tbody>
               {grid.map((row, rowIndex) => (
@@ -262,8 +262,8 @@ export default function SudokuGame({ onComplete }: SudokuGameProps) {
                         key={`cell-${rowIndex}-${colIndex}`}
                         onClick={() => handleCellClick(rowIndex, colIndex)}
                         style={{
-                          width: "max(min(9vw, 36px), min(8vw, 56px))",
-                          height: "max(min(9vw, 36px), min(8vw, 56px))",
+                          width: "var(--celda)",
+                          height: "var(--celda)",
                           padding: 0,
                         }}
                         className={`
@@ -290,7 +290,7 @@ export default function SudokuGame({ onComplete }: SudokuGameProps) {
         </div>
 
         {/* Controls */}
-        <div className="flex w-full max-w-[340px] flex-col gap-6 sm:gap-8">
+        <div className="flex w-full max-w-[340px] flex-col gap-6 sm:gap-8 lg:w-[340px] lg:shrink-0">
           <div className="grid grid-cols-3 gap-2 sm:gap-4">
             {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => (
               <button
