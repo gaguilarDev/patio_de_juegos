@@ -54,7 +54,7 @@ export default function InvitationViewer({ card }: { card: PublicCard }) {
   const done = typed >= card.message.length;
 
   return (
-    <main className="relative min-h-screen overflow-hidden flex items-center justify-center px-5 py-10" style={{ background: t.bg }}>
+    <main className="relative min-h-screen overflow-hidden flex items-center justify-center px-5 pb-10 pt-24 md:py-10" style={{ background: t.bg }}>
       <audio ref={audioRef} src={`/api/cards/${card.id}/audio`} loop preload="auto" />
       <FloatingHearts colors={t.particles} stars={t.stars} />
       <div
@@ -127,7 +127,7 @@ export default function InvitationViewer({ card }: { card: PublicCard }) {
                 <span className="h-px w-16" style={{ background: `linear-gradient(270deg, transparent, ${t.accent})` }} />
               </div>
 
-              <p className="font-serif text-lg sm:text-xl leading-relaxed whitespace-pre-wrap min-h-[6rem]" aria-label={card.message}>
+              <p className="font-serif text-lg sm:text-xl leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere] min-h-[6rem]" aria-label={card.message}>
                 {card.message.slice(0, typed)}
                 {!done && <span className="inline-block w-[2px] h-[1.1em] align-middle ml-0.5 animate-pulse" style={{ background: t.accent }} />}
               </p>
@@ -152,7 +152,7 @@ export default function InvitationViewer({ card }: { card: PublicCard }) {
         <motion.button
           onClick={toggleAudio}
           aria-label={playing ? "Pausar música" : "Reproducir música"}
-          className="fixed bottom-5 right-5 z-20 w-14 h-14 rounded-full backdrop-blur-md bg-white/15 border border-white/30 flex items-center justify-center text-white"
+          className="absolute right-[4.5rem] top-9 z-20 h-12 w-12 sm:fixed sm:bottom-5 sm:right-5 sm:top-auto sm:h-14 sm:w-14 rounded-full backdrop-blur-md bg-white/15 border border-white/30 flex items-center justify-center text-white"
           initial={{ opacity: 0, scale: 0.6 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 1 }}
@@ -206,8 +206,10 @@ function Envelope({ opening, paper, accent, soft }: { opening: boolean; paper: s
       />
       {/* wax seal */}
       <motion.div
-        className="absolute left-1/2 top-[55%] -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full flex items-center justify-center"
+        className="absolute left-1/2 top-[55%] w-16 h-16 rounded-full flex items-center justify-center"
         style={{
+          x: "-50%",
+          y: "-50%",
           background: `radial-gradient(circle at 35% 30%, ${soft}, ${accent} 60%)`,
           boxShadow: "0 6px 14px rgba(0,0,0,.45), inset 0 -3px 6px rgba(0,0,0,.25)",
         }}
