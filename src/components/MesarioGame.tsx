@@ -20,12 +20,13 @@ export default function MesarioGame() {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center px-10 py-16">
+    <div className="relative flex min-h-screen items-center justify-center px-2 pb-12 pt-24 sm:px-10 sm:py-16">
       {!showValentinesProposal ? (
         <motion.div
           initial={{ opacity: 1 }}
           animate={{ opacity: isTransitioning ? 0 : 1 }}
           transition={{ duration: ANIM_DURATION }}
+          className="w-full"
         >
           <PhotoPairGame handleShowProposal={handleShowProposal} />
           <TextFooter />
@@ -35,6 +36,7 @@ export default function MesarioGame() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: ANIM_DURATION }}
+          className="w-full"
         >
           <ValentinesProposal />
         </motion.div>

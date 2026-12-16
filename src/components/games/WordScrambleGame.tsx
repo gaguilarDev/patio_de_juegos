@@ -86,7 +86,7 @@ export default function WordScrambleGame({
   };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen px-4">
+    <div className="flex flex-col items-center justify-center px-4 xl:min-h-screen">
       <MusicPlayer audioSrc="/music/background3.mp3" autoPlay={true} />
 
       <motion.div
@@ -100,12 +100,12 @@ export default function WordScrambleGame({
           initial={{ y: -30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.2, duration: 0.5 }}
-          className="text-center mb-8"
+          className="mb-6 text-center sm:mb-8"
         >
-          <h1 className="text-5xl font-bold text-white mb-4">
+          <h1 className="mb-2 text-3xl font-bold text-white sm:mb-4 sm:text-5xl">
             🔤 Descifra las Palabras
           </h1>
-          <p className="text-xl text-white/80">
+          <p className="text-base text-white/80 sm:text-xl">
             Descubre las palabras especiales de nuestra historia
           </p>
         </motion.div>
@@ -115,7 +115,7 @@ export default function WordScrambleGame({
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ delay: 0.3, duration: 0.5 }}
-          className="mb-8"
+          className="mb-6 sm:mb-8"
         >
           <div className="flex justify-between items-center mb-2">
             <span className="text-white/70 text-sm">Progreso</span>
@@ -140,10 +140,10 @@ export default function WordScrambleGame({
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ delay: 0.4, duration: 0.5 }}
-          className="ofrenda-card p-8 backdrop-blur-xl"
+          className="ofrenda-card p-6 backdrop-blur-xl sm:p-8"
         >
           {/* Scrambled Word */}
-          <div className="text-center mb-8">
+          <div className="mb-6 text-center [container-type:inline-size] sm:mb-8">
             <p className="text-white/60 text-sm mb-4">Palabra mezclada:</p>
             <AnimatePresence mode="wait">
               <motion.div
@@ -152,7 +152,10 @@ export default function WordScrambleGame({
                 animate={{ scale: 1, opacity: 1, rotateX: 0 }}
                 exit={{ scale: 0.8, opacity: 0, rotateX: 90 }}
                 transition={{ duration: 0.5 }}
-                className="bg-gradient-to-r from-[#ffe08a] to-[#e85d04] bg-clip-text text-6xl font-bold tracking-wider text-transparent"
+                className="bg-gradient-to-r from-[#ffe08a] to-[#e85d04] whitespace-nowrap bg-clip-text text-6xl font-bold tracking-wider text-transparent"
+                style={{
+                  fontSize: `min(3.75rem, ${140 / scrambledWord.length}cqi)`,
+                }}
               >
                 {scrambledWord}
               </motion.div>
@@ -173,7 +176,7 @@ export default function WordScrambleGame({
                 type="text"
                 value={userInput}
                 onChange={(e) => setUserInput(e.target.value)}
-                className="w-full rounded-xl border-2 border-white/20 bg-white/5 px-6 py-4 text-center text-xl text-white transition-all duration-300 focus:border-amber-400 focus:outline-none"
+                className="w-full rounded-xl border-2 border-white/20 bg-white/5 px-4 py-4 text-center text-lg sm:px-6 sm:text-xl text-white transition-all duration-300 focus:border-amber-400 focus:outline-none"
                 placeholder="Escribe la palabra..."
                 autoComplete="off"
                 autoFocus
@@ -201,11 +204,11 @@ export default function WordScrambleGame({
             </AnimatePresence>
 
             {/* Buttons */}
-            <div className="flex gap-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
               <button
                 type="submit"
                 disabled={!userInput.trim() || feedback === "correct"}
-                className="btn-ofrenda min-w-0 flex-1 px-6 py-4 text-base normal-case tracking-normal disabled:cursor-not-allowed"
+                className="btn-ofrenda min-w-0 sm:flex-1 px-6 py-4 text-base normal-case tracking-normal disabled:cursor-not-allowed"
               >
                 Verificar
               </button>

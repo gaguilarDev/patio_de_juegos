@@ -161,16 +161,16 @@ export default function PuzzleGame({ onComplete }: PuzzleGameProps) {
   );
 
   return (
-    <div className="flex flex-col items-center justify-center">
+    <div className="flex flex-col items-center justify-center px-4">
       <MusicPlayer audioSrc="/music/background2.mp3" autoPlay={true} />
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="text-center mb-8"
+        className="mb-6 text-center sm:mb-8"
       >
-        <h2 className="text-4xl font-bold text-white mb-2">
+        <h2 className="mb-2 text-2xl font-bold text-white sm:text-4xl">
           🧩 Arma el Rompecabezas
         </h2>
         <p className="text-white/80">
@@ -178,13 +178,12 @@ export default function PuzzleGame({ onComplete }: PuzzleGameProps) {
         </p>
       </motion.div>
 
-      <div className="relative">
+      <div className="relative w-full max-w-[600px]">
         <div
-          className="ofrenda-card grid gap-1 p-3 backdrop-blur-sm"
+          className="ofrenda-card grid aspect-square w-full gap-1 p-3 backdrop-blur-sm"
           style={{
             gridTemplateColumns: `repeat(${GRID_SIZE}, 1fr)`,
-            width: "600px",
-            height: "600px",
+            gridTemplateRows: `repeat(${GRID_SIZE}, 1fr)`,
           }}
         >
           {sortedPieces.map((piece) => {
@@ -234,7 +233,7 @@ export default function PuzzleGame({ onComplete }: PuzzleGameProps) {
                 animate={{ scale: 1 }}
                 transition={{ type: "spring", duration: 0.5 }}
               >
-                <h3 className="text-4xl font-bold text-white mb-2">
+                <h3 className="mb-2 text-3xl font-bold text-white sm:text-4xl">
                   ¡Completado! 🎉
                 </h3>
                 <p className="text-white/80">

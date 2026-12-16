@@ -57,7 +57,7 @@ export default function EventMenu({
     .filter((section) => section.items.length > 0);
 
   return (
-    <div className="bg-ofrenda relative min-h-screen px-4 pb-16 pt-16">
+    <div className="bg-ofrenda relative min-h-screen px-4 pb-16 pt-28 sm:pt-16">
       <AmbientScene />
       <PapelPicado />
       {backHref && backLabel ? (
@@ -70,14 +70,14 @@ export default function EventMenu({
         transition={{ type: "spring", stiffness: 80, damping: 16 }}
         className="relative z-10 mx-auto w-full max-w-6xl"
       >
-        <header className="mb-12 text-center">
+        <header className="mb-10 text-center sm:mb-12">
           <p className="mb-2 text-sm uppercase tracking-[0.32em] text-amber-200/80">
             Ofrenda
           </p>
-          <h1 className="font-script text-6xl text-amber-50 sm:text-7xl">
+          <h1 className="font-script text-5xl text-amber-50 sm:text-7xl">
             {title}
           </h1>
-          <p className="mt-3 text-lg text-amber-50/75">{subtitle}</p>
+          <p className="mt-3 text-base sm:text-lg text-amber-50/75">{subtitle}</p>
         </header>
 
         <div className="space-y-12">

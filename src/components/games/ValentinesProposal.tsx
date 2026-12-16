@@ -121,7 +121,7 @@ export default function ValentinesProposal() {
 
       {/* Music controls */}
       <div
-        className="fixed top-5 right-5 z-50 flex items-center gap-2"
+        className="absolute right-[4.5rem] top-9 z-50 sm:fixed flex items-center gap-2"
         onMouseEnter={() => setShowVolumeSlider(true)}
         onMouseLeave={() => setShowVolumeSlider(false)}
       >
@@ -133,7 +133,7 @@ export default function ValentinesProposal() {
             opacity: showVolumeSlider ? 1 : 0,
           }}
           transition={{ duration: 0.3 }}
-          className="overflow-hidden"
+          className="overflow-hidden max-sm:hidden"
         >
           <input
             type="range"
@@ -199,7 +199,7 @@ export default function ValentinesProposal() {
         {step === 0 && (
           <motion.h2
             key="step-0"
-            className={`text-4xl font-semibold mb-4 ${playfairDisplay.className}`}
+            className={`text-center text-3xl font-semibold text-amber-50 mb-4 sm:text-4xl ${playfairDisplay.className}`}
             transition={{ duration: 1 }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -211,7 +211,7 @@ export default function ValentinesProposal() {
         {step === 1 && (
           <motion.h2
             key="step-1"
-            className={`text-4xl font-semibold mb-4 ${playfairDisplay.className}`}
+            className={`text-center text-3xl font-semibold text-amber-50 mb-4 sm:text-4xl ${playfairDisplay.className}`}
             transition={{ duration: 3 }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -230,7 +230,7 @@ export default function ValentinesProposal() {
             className="flex flex-col items-center"
           >
             {/* Image Grid Background */}
-            <div className="absolute inset-0 grid grid-cols-6 opacity-10">
+            <div className="pointer-events-none absolute inset-0 -z-10 grid grid-cols-6 opacity-10">
               {images.slice(0, 36).map((src, index) => (
                 <div key={index} className="relative h-full">
                   <Image
@@ -244,7 +244,7 @@ export default function ValentinesProposal() {
             </div>
 
             <h2
-              className={`text-5xl font-semibold mb-8 ${playfairDisplay.className}`}
+              className={`text-center text-3xl font-semibold text-amber-50 mb-8 sm:text-5xl ${playfairDisplay.className}`}
             >
               ¿Quieres celebrar nuestro primer mes juntos?
             </h2>
@@ -254,7 +254,7 @@ export default function ValentinesProposal() {
               width={200}
               height={200}
             />
-            <div className="flex space-x-4 mt-10">
+            <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row">
               <button
                 className="btn-ofrenda px-6 py-3 text-base normal-case tracking-normal"
                 onClick={handleYesClick}
@@ -269,6 +269,7 @@ export default function ValentinesProposal() {
                         position: "absolute",
                         top: position.top,
                         left: position.left,
+                        translate: `-${position.left} -${position.top}`,
                       }
                     : {}
                 }
@@ -282,7 +283,7 @@ export default function ValentinesProposal() {
         {step === 3 && (
           <motion.div
             key="step-3"
-            className={`text-4xl font-semibold mb-4 flex flex-col justify-center items-center ${playfairDisplay.className}`}
+            className={`text-center text-3xl font-semibold text-amber-50 mb-4 sm:text-4xl flex flex-col justify-center items-center ${playfairDisplay.className}`}
             transition={{ duration: 1 }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

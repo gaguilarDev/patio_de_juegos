@@ -49,13 +49,13 @@ export default function AniversarioLetter() {
   const letterDone = line >= LETTER.length;
 
   return (
-    <div className="relative mx-auto flex w-full max-w-2xl flex-col items-center px-4">
+    <div className="mx-auto flex w-full max-w-2xl flex-col items-center sm:px-4">
       <MusicPlayer audioSrc="/music/background5.mp3" autoPlay={true} />
 
       <motion.p
         initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
-        className="font-script mb-6 text-6xl text-amber-50 sm:text-7xl"
+        className="font-script mb-6 text-5xl text-amber-50 sm:text-7xl"
       >
         Un año
       </motion.p>

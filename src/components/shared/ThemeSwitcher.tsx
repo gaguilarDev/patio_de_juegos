@@ -10,7 +10,7 @@ export default function ThemeSwitcher() {
   const current = themes.find((item) => item.id === theme) ?? themes[0];
 
   return (
-    <div className="fixed right-2 top-9 z-50 flex flex-col items-end">
+    <div className="absolute right-2 top-9 z-50 flex sm:fixed flex-col items-end">
       <button
         type="button"
         className={`rounded-full p-3 text-white backdrop-blur-sm transition-all duration-300 ${

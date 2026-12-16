@@ -168,7 +168,7 @@ export default function WordSearchGame({ onComplete }: WordSearchGameProps) {
   const draftKeys = new Set(draft?.map((cell) => `${cell.r},${cell.c}`));
 
   return (
-    <div className="flex min-h-screen w-full flex-col items-center justify-center">
+    <div className="flex w-full flex-col sm:min-h-screen items-center justify-center">
       <MusicPlayer audioSrc="/music/background5.mp3" autoPlay={true} />
 
       <motion.div
@@ -177,14 +177,14 @@ export default function WordSearchGame({ onComplete }: WordSearchGameProps) {
         transition={{ duration: 0.6 }}
         className="w-full max-w-3xl"
       >
-        <div className="mb-8 text-center">
+        <div className="mb-6 text-center sm:mb-8">
           <p className="mb-2 text-xs uppercase tracking-[0.32em] text-amber-200/80">
             27 de noviembre
           </p>
-          <h1 className="font-script text-6xl text-amber-50 sm:text-7xl">
+          <h1 className="font-script text-5xl text-amber-50 sm:text-7xl">
             Vuelve un beso
           </h1>
-          <p className="mx-auto mt-3 max-w-xl text-lg text-amber-50/80">
+          <p className="mx-auto mt-3 max-w-xl text-base text-amber-50/80 sm:text-lg">
             Busca las diez palabras. Van en horizontal, vertical o diagonal, se
             cruzan y valen en cualquier sentido.
           </p>
@@ -234,7 +234,7 @@ export default function WordSearchGame({ onComplete }: WordSearchGameProps) {
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-amber-300">
               {found.length} de {WORDS.length}
             </p>
-            <ul className="mt-4 space-y-2">
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 lg:grid-cols-1">
               {WORDS.map((word) => {
                 const isFound = found.includes(word.id);
                 return (

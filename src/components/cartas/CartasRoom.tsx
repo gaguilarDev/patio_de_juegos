@@ -12,7 +12,7 @@ const themes = Object.keys(THEME_STYLES) as CardTheme[];
 
 export default function CartasRoom() {
   return (
-    <div className="bg-ofrenda relative flex min-h-screen items-center justify-center px-4 py-16">
+    <div className="bg-ofrenda relative flex min-h-screen items-center justify-center px-4 pb-12 pt-24 sm:py-16">
       <AmbientScene />
       <PapelPicado />
       <BackLink href="/" label="Volver al patio" />
@@ -32,7 +32,7 @@ export default function CartasRoom() {
           >
             💌
           </motion.p>
-          <h1 className="font-script text-6xl text-amber-50 sm:text-7xl">
+          <h1 className="font-script text-5xl text-amber-50 sm:text-7xl">
             Cartas
           </h1>
           <p className="mx-auto mt-3 max-w-lg text-amber-50/75">

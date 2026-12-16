@@ -154,7 +154,7 @@ export default function PhotoPairGame({
 
       {/* Music controls */}
       <div
-        className="fixed right-5 top-9 z-50 flex items-center gap-2"
+        className="absolute right-[4.5rem] top-9 z-50 sm:fixed flex items-center gap-2"
         onMouseEnter={() => setShowVolumeSlider(true)}
         onMouseLeave={() => setShowVolumeSlider(false)}
       >
@@ -166,7 +166,7 @@ export default function PhotoPairGame({
             opacity: showVolumeSlider ? 1 : 0,
           }}
           transition={{ duration: 0.3 }}
-          className="overflow-hidden"
+          className="overflow-hidden max-sm:hidden"
         >
           <input
             type="range"
@@ -228,7 +228,7 @@ export default function PhotoPairGame({
         </button>
       </div>
 
-      <div className="grid grid-cols-9 gap-2">
+      <div className="mx-auto grid w-full max-w-[49rem] grid-cols-9 gap-1 sm:gap-2">
         {/* Image preload */}
         <div className="hidden">
           {images.map((image, i) => (
@@ -240,7 +240,7 @@ export default function PhotoPairGame({
           index !== null ? (
             <motion.div
               key={i}
-              className="w-20 h-20 relative cursor-pointer"
+              className="relative aspect-square w-full cursor-pointer"
               whileHover={{ scale: 1.1 }}
               onClick={() => handleClick(index)}
               style={{ perspective: "1000px" }} // Add perspective for 3D effect
@@ -299,7 +299,7 @@ export default function PhotoPairGame({
               )}
             </motion.div>
           ) : (
-            <div key={i} className="w-20 h-20"></div>
+            <div key={i} className="aspect-square w-full"></div>
           ),
         )}
       </div>

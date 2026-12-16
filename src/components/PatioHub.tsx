@@ -28,7 +28,7 @@ const portals = [
 
 export default function PatioHub() {
   return (
-    <div className="bg-ofrenda relative flex min-h-screen items-center justify-center px-4 py-16">
+    <div className="bg-ofrenda relative flex min-h-screen items-center justify-center px-4 pb-12 pt-24 sm:py-16">
       <AmbientScene />
       <PapelPicado />
 
@@ -37,12 +37,12 @@ export default function PatioHub() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ type: "spring", stiffness: 80, damping: 16 }}
-          className="mb-12 text-center"
+          className="mb-8 text-center sm:mb-12"
         >
           <p className="mb-3 text-sm font-medium uppercase tracking-[0.28em] text-amber-200/80">
             Patio de juegos
           </p>
-          <h1 className="font-script text-6xl text-amber-50 sm:text-7xl">
+          <h1 className="font-script text-5xl text-amber-50 sm:text-7xl">
             Elige un rincón
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-lg text-amber-50/75">
@@ -71,7 +71,7 @@ export default function PatioHub() {
                   whileHover={{ y: -8 }}
                   whileTap={{ scale: 0.985 }}
                   transition={{ type: "spring", stiffness: 260, damping: 20 }}
-                  className="ofrenda-card h-full p-8"
+                  className="ofrenda-card h-full p-6 sm:p-8"
                 >
                   <div className="relative">
                     <div className="mb-6 flex items-start justify-between gap-4">
@@ -100,7 +100,7 @@ export default function PatioHub() {
                       {portal.text}
                     </p>
 
-                    <div className="mt-6 flex items-center justify-between gap-4">
+                    <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
                       <span className="btn-ofrenda">
                         {portal.action}
                         <span aria-hidden="true">→</span>

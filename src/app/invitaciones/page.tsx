@@ -55,7 +55,7 @@ export default function CrearInvitacion() {
   }
 
   return (
-    <div className="bg-ofrenda relative flex min-h-screen justify-center px-4 py-12">
+    <div className="bg-ofrenda relative flex min-h-screen justify-center px-4 pb-12 pt-16 sm:pt-12">
       <AmbientScene />
       <PapelPicado />
       <BackLink href="/cartas" label="Volver a cartas" />
@@ -68,7 +68,7 @@ export default function CrearInvitacion() {
       >
         <header className="text-center mb-8 mt-8">
           <p className="text-5xl mb-3">💌</p>
-          <h1 className="font-script text-6xl text-pink-300">
+          <h1 className="font-script text-5xl sm:text-6xl text-pink-300">
             Carta de invitación
           </h1>
           <p className="text-white/70 mt-2">

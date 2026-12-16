@@ -19,7 +19,7 @@ export default function ValentineGame() {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center px-10 py-16">
+    <div className="relative flex min-h-screen items-center justify-center pb-12 pt-24 sm:px-10 sm:py-16">
       {!showVictory ? (
         <motion.div
           initial={{ opacity: 1 }}
