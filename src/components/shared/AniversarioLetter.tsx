@@ -64,10 +64,18 @@ export default function AniversarioLetter() {
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7 }}
-        className="w-full rounded-sm bg-[#f6f0e4] px-6 py-8 text-[#2a2118] shadow-2xl sm:px-12 sm:py-10"
+        className="w-full rounded-sm bg-[#f6f0e4] px-5 py-8 text-[#2a2118] shadow-2xl sm:px-12 sm:py-10"
       >
-        <p className="whitespace-pre-wrap text-left font-serif text-lg leading-relaxed sm:text-xl">
-          {LETTER.slice(0, line).join("\n")}
+        <p className="text-pretty text-left font-serif text-lg leading-relaxed sm:text-xl">
+          {LETTER.slice(0, line).map((text, index) =>
+            text ? (
+              <span key={index} className="sm:block">
+                {text}{" "}
+              </span>
+            ) : (
+              <span key={index} className="block h-[1lh]" />
+            ),
+          )}
           {letterDone ? null : (
             <motion.span
               aria-hidden="true"
@@ -88,7 +96,7 @@ export default function AniversarioLetter() {
             <p className="text-center font-serif text-sm uppercase tracking-[0.22em] text-[#2a2118]/60">
               Rima IX
             </p>
-            <p className="mt-4 whitespace-pre-wrap text-center font-serif text-lg italic leading-relaxed">
+            <p className="mt-4 whitespace-pre-wrap text-center font-serif text-[min(1.125rem,4.3vw)] italic leading-relaxed">
               {POEM}
             </p>
             <p className="mt-6 text-center text-xs leading-relaxed text-[#2a2118]/55">
