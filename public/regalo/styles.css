@@ -50,6 +50,7 @@ html, body {
     flex-direction: column;
     width: 100vw;
     height: 100vh;
+    height: 100dvh;
     justify-content: space-between;
 }
 
@@ -441,7 +442,8 @@ html, body {
 @media (max-width: 768px) {
     .split-view {
         flex-direction: column;
-        height: calc(100vh - 120px);
+        height: auto;
+        min-height: 0;
     }
     
     .canvas-section {
@@ -524,6 +526,11 @@ html, body {
         .btn {
             padding: 0.5rem;
             min-width: 34px;
+        }
+
+        .controls-toolbar,
+        .control-group {
+            gap: 0.5rem;
         }
     }
 }

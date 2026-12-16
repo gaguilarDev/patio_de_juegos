@@ -19,7 +19,7 @@ export default function AniversarioGame() {
   };
 
   return (
-    <div className="relative flex min-h-screen items-start px-4 pb-16 pt-24 sm:px-10">
+    <div className="relative flex min-h-screen items-start px-3 pb-16 pt-24 sm:px-10">
       {!showLetter ? (
         <motion.div
           initial={{ opacity: 1 }}

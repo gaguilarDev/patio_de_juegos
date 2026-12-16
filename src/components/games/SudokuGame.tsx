@@ -206,11 +206,11 @@ export default function SudokuGame({ onComplete }: SudokuGameProps) {
 
   if (!difficulty || grid.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[600px] text-white">
-        <h2 className="mb-8 text-4xl font-bold text-amber-200">
+      <div className="flex flex-col items-center justify-center px-4 text-white sm:min-h-[600px]">
+        <h2 className="mb-8 text-center text-3xl font-bold text-amber-200 sm:text-4xl">
           ¿Qué tan difícil quieres el desafío?
         </h2>
-        <div className="flex gap-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:gap-6">
           <button
             onClick={() => setDifficulty("easy")}
             className="btn-ofrenda px-8 py-4 text-xl normal-case tracking-normal"
@@ -229,10 +229,10 @@ export default function SudokuGame({ onComplete }: SudokuGameProps) {
   }
 
   return (
-    <div className="flex flex-col items-center justify-center p-4">
+    <div className="flex flex-col items-center justify-center p-2 sm:p-4">
       <MusicPlayer audioSrc="/music/background4.mp3" autoPlay={true} />
 
-      <div className="ofrenda-card relative flex flex-col items-center justify-center gap-12 p-8 sm:flex-row sm:p-16">
+      <div className="ofrenda-card relative flex flex-col items-center justify-center gap-6 p-4 sm:gap-12 sm:p-8 lg:flex-row lg:p-16">
         {/* Sudoku Grid Container */}
         <div className="bg-white p-1 rounded-sm shadow-2xl select-none mx-auto overflow-hidden">
           <table className="border-collapse border-[3px] border-gray-900 table-fixed">
@@ -262,8 +262,8 @@ export default function SudokuGame({ onComplete }: SudokuGameProps) {
                         key={`cell-${rowIndex}-${colIndex}`}
                         onClick={() => handleCellClick(rowIndex, colIndex)}
                         style={{
-                          width: "clamp(36px, 8vw, 56px)",
-                          height: "clamp(36px, 8vw, 56px)",
+                          width: "max(min(9vw, 36px), min(8vw, 56px))",
+                          height: "max(min(9vw, 36px), min(8vw, 56px))",
                           padding: 0,
                         }}
                         className={`
@@ -290,13 +290,13 @@ export default function SudokuGame({ onComplete }: SudokuGameProps) {
         </div>
 
         {/* Controls */}
-        <div className="flex flex-col gap-8 w-full max-w-[340px]">
-          <div className="grid grid-cols-3 gap-4">
+        <div className="flex w-full max-w-[340px] flex-col gap-6 sm:gap-8">
+          <div className="grid grid-cols-3 gap-2 sm:gap-4">
             {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => (
               <button
                 key={num}
                 onClick={() => handleNumberInput(num)}
-                className="flex h-16 items-center justify-center rounded-2xl border border-amber-200/20 bg-white/5 text-3xl font-bold text-amber-50 shadow-md backdrop-blur-sm transition-all hover:border-amber-400/50 hover:bg-[#e85d04]/20 hover:shadow-[0_0_15px_rgba(232,93,4,0.35)] active:scale-95 sm:h-20"
+                className="flex h-12 items-center justify-center rounded-2xl border border-amber-200/20 bg-white/5 text-3xl font-bold text-amber-50 shadow-md backdrop-blur-sm transition-all hover:border-amber-400/50 hover:bg-[#e85d04]/20 hover:shadow-[0_0_15px_rgba(232,93,4,0.35)] active:scale-95 sm:h-20"
               >
                 {num}
               </button>
@@ -340,7 +340,7 @@ export default function SudokuGame({ onComplete }: SudokuGameProps) {
             <motion.div
               initial={{ scale: 0.8, y: 20 }}
               animate={{ scale: 1, y: 0 }}
-              className="bg-white rounded-3xl p-8 max-w-md w-full shadow-2xl overflow-hidden relative"
+              className="relative max-h-full w-full max-w-md overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl sm:p-8"
             >
               {helpSuccess ? (
                 <div className="text-center py-8">

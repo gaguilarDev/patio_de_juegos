@@ -31,7 +31,7 @@ export default function BirthdayGame() {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center py-16">
+    <div className="relative flex min-h-screen items-center justify-center pb-12 pt-24 sm:py-16">
       <AnimatePresence mode="wait">
         {!isTransitioning && (
           <motion.div

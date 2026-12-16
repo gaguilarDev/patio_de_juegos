@@ -102,7 +102,7 @@ export default function LoveTrivia({ onComplete }: LoveTriviaProps) {
   const isComplete = currentQuestion === questions.length - 1 && showFeedback;
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen px-4">
+    <div className="flex flex-col items-center justify-center px-4 sm:min-h-screen">
       <MusicPlayer audioSrc="/music/background.mp3" autoPlay={true} />
 
       <motion.div
@@ -139,10 +139,10 @@ export default function LoveTrivia({ onComplete }: LoveTriviaProps) {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -50 }}
             transition={{ duration: 0.3 }}
-            className="ofrenda-card p-8 backdrop-blur-md"
+            className="ofrenda-card p-6 backdrop-blur-md sm:p-8"
           >
             {/* Question */}
-            <h2 className="text-3xl font-bold text-white mb-8 text-center">
+            <h2 className="mb-6 text-center text-2xl font-bold text-white sm:mb-8 sm:text-3xl">
               {currentQ.question}
             </h2>
 
@@ -217,7 +217,7 @@ export default function LoveTrivia({ onComplete }: LoveTriviaProps) {
             animate={{ opacity: 1, scale: 1 }}
             className="mt-8 text-center"
           >
-            <h3 className="text-4xl font-bold text-white mb-2">
+            <h3 className="mb-2 text-3xl font-bold text-white sm:text-4xl">
               ¡Trivia Completada! 🎉
             </h3>
             <p className="text-white/80 text-lg">
