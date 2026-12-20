@@ -1,5 +1,5 @@
 export type PlayableGameId =
-  "mesario" | "mesario2" | "cumpleanos" | "sanvalentin" | "aniversario";
+  "mesario" | "mesario2" | "cumpleanos" | "sanvalentin" | "aniversario" | "gusometro";
 export type GameId = PlayableGameId | "ochomeses";
 
 export interface EventConfig {
@@ -16,6 +16,15 @@ export interface EventConfig {
 }
 
 export const games: EventConfig[] = [
+  {
+    id: "gusometro",
+    date: "19/12/2026",
+    title: "Gusómetro de Loff",
+    subtitle: "Medimos cuánto te amo (spoiler: no alcanza)",
+    emoji: "🎰",
+    color: "from-amber-400 to-pink-500",
+    badge: "Juego",
+  },
   {
     id: "aniversario",
     date: "27/11/2026",
