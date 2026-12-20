@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import AniversarioGame from "@/components/AniversarioGame";
 import BirthdayGame from "@/components/BirthdayGame";
+import GusometroGame from "@/components/GusometroGame";
 import Mesario2Game from "@/components/Mesario2Game";
 import MesarioGame from "@/components/MesarioGame";
 import ValentineGame from "@/components/ValentineGame";
@@ -16,6 +17,7 @@ const screens = {
   cumpleanos: BirthdayGame,
   sanvalentin: ValentineGame,
   aniversario: AniversarioGame,
+  gusometro: GusometroGame,
 } as const;
 
 export default function GameScreen({ id }: { id: PlayableGameId }) {
